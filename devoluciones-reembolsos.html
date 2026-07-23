@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devoluciones y reembolsos | Achalay</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #44547b; color: #ffffff; }
+    a { color: #e2e8f0; text-decoration: none; }
+    a:hover { color: #f8fafc; }
+      @font-face {
+        font-family: 'Realistic Nature';
+        src: url('fonts/Realistic-Nature.woff2') format('woff2'),
+          url('fonts/Realistic-Nature.woff') format('woff');
+        font-weight: normal;
+        font-style: normal;
+      }
+    .header { position: sticky; top: 0; width: 100%; background: #000000; color: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 16px 5%; z-index: 1000; gap: 12px; }
+    .menu-toggle { display:none; flex-direction:column; justify-content:center; gap:4px; width:44px; height:44px; border:1px solid rgba(255,255,255,0.18); border-radius:50%; background:rgba(255,255,255,0.08); cursor:pointer; padding:0; }
+    .menu-toggle span { display:block; width:18px; height:2px; background:white; margin:0 auto; }
+      .brand { font-family: 'Realistic Nature', Georgia, serif; font-size: clamp(1.4rem, 3.5vw, 2.2rem); letter-spacing: 0.2em; color: #ffffff; margin: 0; line-height: 1.1; }
+    .nav-links { display: flex; gap: 16px; }
+    .nav-links a { font-size: 0.9rem; text-transform: uppercase; }
+    .page-content { padding: 80px 5% 100px; max-width: 980px; margin: 0 auto; }
+      .back-arrow { color: white; text-decoration: none; font-size: 1.25rem; margin-right: 12px; display: inline-flex; align-items: center; }
+    @media (max-width: 768px) {
+      .header { padding: 14px 4%; flex-wrap: wrap; }
+      .menu-toggle { display:flex; }
+      .nav-links { display:none; width:100%; flex-direction:column; align-items:flex-start; gap:10px; padding-top:8px; }
+      .nav-links.open { display:flex; }
+      .page-content { padding: 32px 4% 80px; }
+    }
+    .page-content h1 { font-size: 2.4rem; margin-bottom: 12px; letter-spacing: 0.1em; }
+    .page-content h2 { margin-top: 28px; margin-bottom: 14px; font-size: 1.2rem; }
+    .page-content p, .page-content li { line-height: 1.8; margin-bottom: 16px; }
+    .page-content strong { color: #f8fafc; }
+    .page-content ul { list-style: disc inside; margin-left: 0; }
+    .page-content li { margin-bottom: 10px; }
+    .footer { margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(226,232,240,0.15); color: #94a3b8; }
+    .footer a { color: #94a3b8; }
+    .footer a:hover { color: #f8fafc; }
+</style>
+</head>
+<body>
+<header class="header">
+    <a class="brand" href="pagina web.html">ACHALAY</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+      <a href="pagina web.html" class="back-arrow" aria-label="Volver al inicio">←</a>
+    <nav class="nav-links" id="navLinks">
+        <a href="pagina web.html">Inicio</a>
+        <a href="mision-vision.html">Misión y Visión</a>
+        <a href="pagina web.html#contacto">Contacto</a>
+    </nav>
+</header>
+<main class="page-content">
+    <h1>Devoluciones y reembolsos</h1>
+    <h2>1. PLAZOS Y CONDICIONES PARA CAMBIOS Y DEVOLUCIONES</h2>
+    <p>Para que una solicitud de cambio o devolución sea aceptada, el producto debe cumplir estrictamente con los siguientes requisitos:</p>
+    <ul>
+        <li>La prenda debe estar completamente sin uso, sin lavar y con todas sus etiquetas originales adheridas. No se aceptarán productos que presenten manchas, olores o cualquier signo de manipulación.</li>
+        <li>Plazo para Devoluciones (Reembolso): El plazo máximo es de 10 días corridos desde la recepción del producto o aviso de retiro.</li>
+    </ul>
+    <h2>2. PROCESO DE GESTIÓN</h2>
+    <p>Si tu producto cumple con los requisitos del punto 1:</p>
+    <ol>
+        <li>Envía un correo a <a href="mailto:achalay.merchandising@gmail.com">achalay.merchandising@gmail.com</a> indicando tu número de pedido y si solicitas un cambio o una devolución.</li>
+        <li>Los costos de envío asociados al cambio o devolución son responsabilidad del cliente, a menos que el motivo sea una falla de fabricación comprobada.</li>
+        <li>Una vez recibida y aprobada la prenda en nuestras dependencias, podrás optar por:
+            <ul>
+                <li>En caso de Cambio (dentro de los 30 días): Cambio de talla o producto (sujeto a disponibilidad de stock) o emisión de un cupón de crédito en la tienda.</li>
+                <li>En caso de Devolución (dentro de los 10 días): Reembolso total del dinero a tu medio de pago original (el proceso puede tardar entre 5 a 10 días hábiles dependiendo de tu banco).</li>
+            </ul>
+        </li>
+    </ol>
+    <h2>ENVÍO GRATUITO</h2>
+    <p>Ofrecemos Envío Gratuito en compras superiores a $80.000 (aplicable al carrito final tras descuentos).</p>
+    <div class="footer">
+        <p><a href="pagina web.html">← Volver a Achalay</a></p>
+    </div>
+</main>
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.header')) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+</body>
+</html>

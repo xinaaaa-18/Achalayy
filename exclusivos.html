@@ -1,0 +1,422 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exclusivos | Achalay</title>
+<style>
+  @font-face {
+    font-family: 'Realistic Nature';
+    src: url('fonts/Realistic-Nature.woff2') format('woff2'),
+      url('fonts/Realistic-Nature.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width:100%; overflow-x:hidden; }
+    img { max-width:100%; height:auto; display:block; }
+    body { font-family: Arial, sans-serif; background: #a6bfe6; color: #1f2d3d; }
+    .header { position: sticky; top: 0; width:100%; background:#000; color:white; display:flex; justify-content:space-between; align-items:center; padding:16px 5%; z-index:1000; }
+    .header a { color:white; text-decoration:none; }
+      .brand { font-family: 'Realistic Nature', Georgia, serif; font-size: clamp(1.4rem, 3.5vw, 2.2rem); letter-spacing: 0.2em; color: #ffffff; margin: 0; line-height: 1.1; }
+      .back-arrow { color: white; text-decoration: none; font-size: 1.25rem; margin-right: 12px; display: inline-flex; align-items: center; }
+    .nav-actions { display:flex; align-items:center; gap:16px; position:relative; }
+    .menu-toggle { display:none; flex-direction:column; justify-content:center; gap:4px; width:44px; height:44px; border:1px solid rgba(255,255,255,0.18); border-radius:50%; background:rgba(255,255,255,0.08); cursor:pointer; padding:0; }
+    .menu-toggle span { display:block; width:18px; height:2px; background:white; margin:0 auto; }
+    .nav-links { display:flex; gap:14px; }
+    .nav-links a { font-size:0.9rem; text-transform:uppercase; }
+    .cart-btn { background: rgba(255,255,255,0.12); color:#1f2d3d; border:1px solid rgba(255,255,255,0.22); padding:10px 14px; border-radius:999px; cursor:pointer; font-weight:700; display:flex; align-items:center; gap:8px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+    .cart-btn img, .cart-icon { width:24px; height:24px; display:block; object-fit:contain; }
+    .cart-badge { background:#1f2d3d; color:white; width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; }
+    .header-search { display:flex; align-items:center; gap:8px; position:relative; }
+    .search-btn { background:transparent; border:1px solid rgba(255,255,255,0.8); color:white; width:42px; height:42px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+    .search-field { width:0; opacity:0; border:1px solid rgba(255,255,255,0.65); background: rgba(255,255,255,0.12); color:white; border-radius:999px; padding:0; height:42px; transition: width 0.25s ease, opacity 0.25s ease, padding 0.25s ease; outline:none; font-size:0.95rem; }
+    .search-field.active { width:210px; opacity:1; padding:0 12px; }
+    .search-field::placeholder { color: rgba(255,255,255,0.75); }
+    .search-suggestions { position:absolute; top:100%; right:0; left:0; margin-top:10px; background:#111; border:1px solid rgba(255,255,255,0.16); border-radius:16px; box-shadow:0 16px 32px rgba(0,0,0,0.3); max-height:260px; overflow-y:auto; display:none; z-index:1200; }
+    .search-suggestions.active { display:block; }
+    .search-suggestions div { padding:10px 14px; cursor:pointer; transition: background 0.2s ease; color:white; }
+    .search-suggestions div:hover { background: rgba(255,255,255,0.08); }
+    .search-empty { display:none; margin:20px 0; text-align:center; color:#1f2d3d; background:#fff; padding:12px 16px; border-radius:16px; box-shadow:0 10px 20px rgba(0,0,0,0.08); }
+    .product-info h3 { font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+    .nav-links a { font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif; }
+    .size-selector { opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.25s ease, max-height 0.25s ease, transform 0.25s ease; transform: translateY(-4px); }
+    .product-card:hover .size-selector { opacity: 1; max-height: 200px; transform: translateY(0); }
+    .page-content { padding:40px 5% 100px; }
+    .category-hero { margin-bottom:30px; }
+    .category-hero h1 { font-size:2.2rem; margin-bottom:8px; }
+    .products-grid { display:grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap:24px; }
+    .product-card { background:white; border-radius:18px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.08); display:flex; flex-direction:column; }
+    .product-card img { width:100%; height:280px; object-fit:contain; object-position:center; background:#f7f7f7; padding:10px; cursor:pointer; }
+    .product-info { padding:16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .product-info h3 { margin-bottom:8px; }
+    .product-info p { color:#555; line-height:1.5; }
+    .product-footer { margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .price { font-weight:700; font-size:1rem; }
+    .add-btn { background:#1f2d3d; color:white; border:none; padding:10px 12px; border-radius:10px; cursor:pointer; }
+    .cart-panel { position:fixed; top:0; right:-420px; width:360px; max-width:100%; height:100vh; background:white; color:#1f2d3d; box-shadow:-10px 0 30px rgba(0,0,0,0.2); transition:right 0.3s ease; z-index:1100; display:flex; flex-direction:column; padding:24px; }
+    .cart-panel.open { right:0; }
+    .cart-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    .cart-header button { background:transparent; border:none; font-size:1.2rem; cursor:pointer; }
+    .cart-items { flex:1; overflow-y:auto; }
+    .cart-item { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #e5e7eb; }
+    .empty { color:#6b7280; font-style:italic; }
+    .remove-btn { background:#ef4444; color:white; border:none; padding:6px 10px; border-radius:8px; cursor:pointer; }
+    .cart-footer { border-top:1px solid #e5e7eb; padding-top:16px; margin-top:16px; }
+    .checkout-btn { width:100%; margin-top:12px; padding:12px; background:#1f2d3d; color:white; border:none; border-radius:10px; cursor:pointer; }
+    @media (max-width: 1440px) { .page-content { padding: 40px 4% 100px; } }
+    @media (max-width: 1100px) { .products-grid { grid-template-columns: repeat(2, minmax(180px, 1fr)); } }
+    @media (max-width: 768px) {
+      .menu-toggle { display:flex; }
+      .header { padding: 14px 4%; flex-wrap: wrap; gap: 10px; }
+      .nav-actions { width:100%; justify-content:space-between; }
+      .nav-links { display:none; position:absolute; top:calc(100% + 8px); left:0; right:0; flex-direction:column; align-items:flex-start; gap:10px; padding:14px; background:rgba(0,0,0,0.96); border-radius:16px; z-index:1200; }
+      .nav-links.open { display:flex; }
+      .header-search { margin-left:auto; }
+      .page-content { padding: 32px 4% 80px; }
+      .products-grid { grid-template-columns: 1fr; gap: 18px; }
+      .product-card { min-height:auto; }
+      .product-card img { height: 240px; }
+      .cart-panel { width: min(100%, 360px); }
+    }
+    @media (max-width: 480px) {
+      .header { padding: 12px 4%; }
+      .brand { font-size: 1.1rem; }
+      .product-info { padding: 14px; }
+      .product-footer { flex-direction:column; align-items:flex-start; }
+      .add-btn { width:100%; min-height:44px; }
+      .cart-btn { padding: 10px 12px; }
+    }
+</style>
+</head>
+<body>
+<header class="header">
+  <a href="pagina web.html" class="back-arrow" aria-label="Volver al inicio">←</a>
+  <a href="pagina web.html" class="brand">ACHALAY</a>
+  <div class="nav-actions">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="pagina web.html">Inicio</a>
+      <a href="mision-vision.html">Misión y Visión</a>
+      <a href="pagina web.html#contacto">Contacto</a>
+    </div>
+    <div class="header-search">
+      <button class="search-btn" id="searchToggle" type="button" aria-label="Buscar">🔍</button>
+      <input id="siteSearch" class="search-field" type="search" placeholder="Buscar" aria-label="Buscar productos">
+      <div class="search-suggestions" id="searchSuggestions"></div>
+    </div>
+    <button class="cart-btn" id="cartButton" type="button" aria-label="Abrir carrito">
+      <img src="img/Captura de pantalla 2026-07-20 191352.png" alt="Carrito">
+      <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+<main class="page-content">
+  <section class="category-hero">
+    <h1>Exclusivos</h1>
+    <p>Explora nuestra selección exclusiva de prendas únicas, listas para destacar.</p>
+  </section>
+  <section class="products-grid">
+    <article id="Black" class="product-card" data-name="Black" data-category="exclusivos" data-color="varios" data-tags="hoodie,black">
+      <img src="img/IMG_2404.jpg" alt="Hoodie Exclusivo 1">
+      <div class="product-info">
+        <h3>Black Dress</h3>
+        <p>Capucha resistente, diseño minimalista y acabado premium.</p>
+        <div class="product-footer"><span class="price">$79.990</span><button class="add-btn" type="button" data-name="Black Dress" data-price="59990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="falda blanca" class="product-card" data-name="Falda blanca" data-category="exclusivos" data-color="varios" data-tags="Falda,Blanca">
+      <img src="img/IMG_2403.JPG" alt="Exclusive Falda Blanca">
+      <div class="product-info">
+        <h3>Falda Blanca</h3>
+        <p></p>
+        <div class="product-footer"><span class="price">$24.990</span><button class="add-btn" type="button" data-name="Falda Blanca" data-price="24990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="poncho" class="product-card" data-name="Poncho" data-category="exclusivos" data-color="varios" data-tags="poncho,azul,negro">
+      <img src="img/IMG_2396.JPG" alt="Poncho">
+      <div class="product-info">
+        <h3>Poncho</h3>
+        <p>Calidez ligera y corte contemporáneo.</p>
+        <div class="product-footer"><span class="price">$69.990</span><button class="add-btn" type="button" data-name="Poncho" data-price="69990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="Telar" class="product-card" data-name="Telar" data-category="exclusivos" data-color="negra" data-tags="Telar,andino">
+      <img src="img/IMG_2399.JPG" alt="Telar">
+      <div class="product-info">
+        <h3>Telar Andino</h3>
+        <p>Un toque premium para looks invernales, Perfecto para decorar.</p>
+        <div class="product-footer"><span class="price">$24.990</span><button class="add-btn" type="button" data-name="Telar Andino" data-price="24990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="Vestido" class="product-card" data-name="Vestido" data-category="exclusivos" data-color="varios" data-tags="negro,Vestido">
+      <img src="img/vestido.jpg" alt="Exclusive Vestido">
+      <div class="product-info">
+        <h3>Vestido</h3>
+        <p></p>
+        <div class="product-footer"><span class="price">$29.990</span><button class="add-btn" type="button" data-name="Vestido" data-price="29990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="Pasamontañas Tejido" class="product-card" data-name="Pasamontañas" data-category="exclusivos" data-color="varios" data-tags="pasamontañas,tejido">
+      <img src="img/IMG_2414.JPG" alt="Pasamontañas Tejido">
+      <div class="product-info">
+        <h3>Pasamontañas</h3>
+        <p></p>
+        <div class="product-footer"><span class="price">$31.990</span><button class="add-btn" type="button" data-name="Pasamontañas" data-price="31990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="Gorro tejido" class="product-card" data-name="Gorro Tejido" data-category="exclusivos" data-color="varios" data-tags="gorro,tejido">
+      <img src="img/IMG_2416.JPG" alt="Exclusive gorro">
+      <div class="product-info">
+        <h3>Gorro Tejido</h3>
+        <p></p>
+        <div class="product-footer"><span class="price">$5.990</span><button class="add-btn" type="button" data-name="gorro tejido" data-price="39990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="poster Violeta Parra" class="product-card" data-name="Poster Violeta Parra" data-category="exclusivos" data-color="varios" data-tags="poster,violeta,parra">
+      <img src="img/IMG_2412.JPG" alt="Exclusive poster">
+      <div class="product-info">
+        <h3>Poester Violeta Parra</h3>
+        <p></p>
+        <div class="product-footer"><span class="price">$9.990</span><button class="add-btn" type="button" data-name="Poster Violeta Parra" data-price="84990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="Poster Isabel Allende" class="product-card" data-name="Poster Isabel Allende" data-category="exclusivos" data-color="varios" data-tags="Poster,isabel, allende">
+      <img src="img/IMG_2413.JPG" alt="Exclusive poster">
+      <div class="product-info">
+        <h3>Poster Isabel Allende</h3>
+        <p>Material funcional con un corte actual.</p>
+        <div class="product-footer"><span class="price">$9.990</span><button class="add-btn" type="button" data-name="poster Isabel Allende" data-price="34990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="Amigurumi trueno" class="product-card" data-name="Amigurumi Trueno" data-category="exclusivos" data-color="varios" data-tags="Amigurumi,trueno">
+      <img src="img/IMG_2410.jpg" alt="Exclusive Amigurumi">
+      <div class="product-info">
+        <h3>Amigurumi trueno</h3>
+        <p></p>
+        <div class="product-footer"><span class="price">$21.990</span><button class="add-btn" type="button" data-name="Amigurumi Trueno" data-price="21990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="Amigurumi milo j" class="product-card" data-name="Amigurumi Milo" data-category="exclusivos" data-color="varios" data-tags="Amigurumi,Milo">
+      <img src="img/IMG_2411.JPG" alt="Exclive Amigurumi">
+      <div class="product-info">
+        <h3>Amigurumi milo J</h3>
+        <p></p>
+        <div class="product-footer"><span class="price">$21.990</span><button class="add-btn" type="button" data-name="Amigurumi Milo J" data-price="79990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="Milo J Polera" class="product-card" data-name="Milo J Polera" data-category="exclusivos" data-color="varios" data-tags="Polera,Milo J">
+      <img src="img/IMG_2402.jpg" alt="Milo J Polera">
+      <div class="product-info">
+        <h3>polera Milo J</h3>
+        <p></p>
+        <div class="product-footer"><span class="price">$24.990</span><button class="add-btn" type="button" data-name="Jacket Hype" data-price="74990">Agregar</button></div>
+      </div>
+    </article>
+    <article id="Trueno polera" class="product-card" data-name="Trueno Polera" data-category="exclusivos" data-color="varios" data-tags="Polera,Trueno">
+      <img src="img/IMG_2406.jpg" alt="Exclusive Accessory 1">
+      <div class="product-info">
+        <h3>Polera Trueno </h3>
+        <p></p>
+        <div class="product-footer"><span class="price">$24.990</span><button class="add-btn" type="button" data-name="Polera Trueno" data-price="14990">Agregar</button></div>
+      </div>
+    </article>
+  </section>
+  <p class="search-empty">No se encontraron productos</p>
+</main>
+<aside class="cart-panel" id="cartPanel" aria-label="Carrito de compras">
+    <div class="cart-header">
+    <h3>Tu carrito</h3>
+    <button id="closeCartButton" type="button" aria-label="Cerrar carrito">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <strong>Total: $<span id="cartTotal">0</span></strong>
+    <button class="checkout-btn" type="button">Finalizar compra</button>
+  </div>
+</aside>
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const cartButton = document.getElementById('cartButton');
+    const cartPanel = document.getElementById('cartPanel');
+    const closeCartButton = document.getElementById('closeCartButton');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.addEventListener('click', event => {
+        if (!event.target.closest('.nav-actions')) {
+          navLinks.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    let cart = JSON.parse(localStorage.getItem('achalay-cart') || '[]');
+    function saveCart() { localStorage.setItem('achalay-cart', JSON.stringify(cart)); }
+    function renderCart() {
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        cartCount.textContent = totalItems;
+        cartTotal.textContent = totalPrice.toLocaleString('es-CL');
+        if (cart.length === 0) { cartItems.innerHTML = '<p class="empty">Tu carrito está vacío.</p>'; return; }
+        cartItems.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <div>
+                    <strong>${item.name}</strong>
+              <div>${item.qty} × $${item.price.toLocaleString('es-CL')}</div>
+                </div>
+                <button class="remove-btn" type="button" data-name="${item.name}">Quitar</button>
+            </div>
+        `).join('');
+    }
+    function addToCart(name, price) {
+        const existingItem = cart.find(item => item.name === name);
+        if (existingItem) { existingItem.qty += 1; }
+        else { cart.push({ name, price, qty: 1 }); }
+        saveCart(); renderCart(); cartPanel.classList.add('open');
+    }
+    document.querySelectorAll('.add-btn').forEach(button => {
+        button.addEventListener('click', () => addToCart(button.dataset.name, Number(button.dataset.price)));
+    });
+    cartButton.addEventListener('click', () => cartPanel.classList.add('open'));
+    closeCartButton.addEventListener('click', () => cartPanel.classList.remove('open'));
+    cartItems.addEventListener('click', event => {
+        if (event.target.classList.contains('remove-btn')) {
+            const name = event.target.dataset.name;
+            cart = cart.filter(item => item.name !== name);
+            saveCart(); renderCart();
+        }
+    });
+    const searchToggle = document.getElementById('searchToggle');
+    const searchField = document.getElementById('siteSearch');
+    const searchSuggestions = document.getElementById('searchSuggestions');
+    const cards = Array.from(document.querySelectorAll('.product-card'));
+    const normalize = text => (String(text||'')).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+    if (!window.globalProducts) { window.globalProducts = []; }
+    if (!window.productCatalogPromise) {
+      window.productCatalogPromise = fetch('productos.json')
+        .then(r => r.ok ? r.json() : [])
+        .then(d => { window.globalProducts = Array.isArray(d) ? d : []; return window.globalProducts; })
+        .catch(() => { window.globalProducts = []; return window.globalProducts; });
+    }
+    const loadProductCatalog = () => window.productCatalogPromise || Promise.resolve(window.globalProducts || []);
+    const getIndexedProducts = () => (window.globalProducts || []).map(p => ({
+
+      id: p.id || '',
+      name: normalize(p.name || ''),
+      rawName: p.name || '',
+      category: normalize(p.category || ''),
+      rawCategory: p.category || '',
+      color: normalize(p.color || ''),
+      rawColor: p.color || '',
+      price: p.price || 0,
+      image: p.image || '',
+      page: p.page || '',
+      tags: normalize((p.tags || []).join(' ')),
+    }));
+    const isMatch = (query, product) => {
+      const q = normalize(query);
+      if (!q) return true;
+      return [product.name, product.category, product.color, product.tags].join(' ').includes(q);
+    };
+    const fuzzyMatch = (query, value) => {
+      const q = normalize(query);
+      const v = normalize(value);
+      if (!q || v.includes(q)) return true;
+      let idx = 0;
+      let mismatches = 0;
+      for (const char of q) {
+        const found = v.indexOf(char, idx);
+        if (found === -1) {
+          mismatches += 1;
+        } else {
+          idx = found + 1;
+        }
+        if (mismatches > 2) return false;
+      }
+      return true;
+    };
+    const filterProducts = query => {
+      const q = normalize(query);
+      const indexed = getIndexedProducts();
+      const currentPage = location.pathname.split('/').pop();
+      let visibleCount = 0;
+      cards.forEach(card => card.style.display = 'none');
+      if (!q) { cards.forEach(card => card.style.display = ''); visibleCount = cards.length; }
+      else {
+        const matches = indexed.filter(p => [p.name, p.category, p.tags].some(v => v.includes(q) || fuzzyMatch(query, v)));
+        matches.filter(m => (m.page||'') === currentPage).forEach(m => { const el = document.getElementById(m.id); if (el) { el.style.display = ''; visibleCount += 1; } });
+      }
+      const emptyMessage = document.querySelector('.search-empty'); if (emptyMessage) emptyMessage.style.display = visibleCount === 0 ? 'block' : 'none';
+    };
+    const updateSuggestions = query => {
+      if (!searchSuggestions) return;
+      const q = normalize(query);
+      if (!q) { searchSuggestions.innerHTML = ''; searchSuggestions.classList.remove('active'); return; }
+      const indexed = getIndexedProducts();
+      const matches = indexed.filter(p => [p.name, p.category, p.tags].some(v => v.includes(q) || fuzzyMatch(query, v))).slice(0,8);
+      searchSuggestions.innerHTML = matches.length ? matches.map(item => `
+        <div role="button" tabindex="0" data-page="${item.page}" data-id="${item.id}">
+          <div style="display:flex;gap:10px;align-items:center">
+            <img src="${item.image}" style="width:44px;height:44px;object-fit:cover;border-radius:8px" alt="">
+            <div>
+              <div style="font-weight:700">${item.rawName}</div>
+              <div style="font-size:0.85rem;color:#ccc">${item.rawCategory} — $${(item.price||0).toLocaleString('es-CL')}</div>
+            </div>
+          </div>
+        </div>`).join('') : '<div class="no-results">No se encontraron productos</div>';
+      searchSuggestions.classList.toggle('active', q !== '');
+      searchSuggestions.querySelectorAll('div[role="button"]').forEach(item => {
+        item.addEventListener('click', () => {
+          const page = item.dataset.page || '';
+          const id = item.dataset.id || '';
+          if (!page) return;
+          const targetUrl = page + (id ? ('#' + id) : '');
+          if (location.pathname.endsWith(page) || location.href.endsWith(page)) {
+            if (id) { const el = document.getElementById(id); if (el) { el.scrollIntoView({behavior:'smooth',block:'center'}); el.style.outline='4px solid #ffd54d'; setTimeout(()=>el.style.outline='none',2500); } }
+          } else {
+            location.href = targetUrl;
+          }
+          searchSuggestions.classList.remove('active');
+        });
+      });
+    };
+    function toggleSearch() {
+      if (!searchField) return;
+      searchField.classList.toggle('active');
+      if (searchField.classList.contains('active')) {
+        searchField.focus();
+      } else {
+        searchField.value = '';
+        filterProducts('');
+        if (searchSuggestions) searchSuggestions.classList.remove('active');
+      }
+    }
+    if (searchToggle && searchField) {
+      searchToggle.addEventListener('click', toggleSearch);
+      searchField.addEventListener('input', async event => {
+        const value = event.target.value;
+        await loadProductCatalog();
+        filterProducts(value);
+        updateSuggestions(value);
+      });
+      document.addEventListener('click', event => {
+        if (!event.target.closest('.header-search')) {
+          if (searchSuggestions) searchSuggestions.classList.remove('active');
+        }
+      });
+    }
+    loadProductCatalog();
+    renderCart();
+</script>
+</body>
+</html>
+

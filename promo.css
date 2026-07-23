@@ -1,0 +1,104 @@
+/* Promo popup styles - minimal, namespaced to avoid conflicts */
+.promo-fab {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(20,20,20,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  cursor: pointer;
+  z-index: 1320;
+}
+.promo-fab:focus { outline: 2px solid rgba(255,255,255,0.12); }
+.promo-icon { width: 40px; height: 40px; object-fit: contain; filter: brightness(1.05); }
+.promo-badge {
+  position: absolute;
+  left: -6px;
+  bottom: -6px;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,0.06);
+}
+
+.promo-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1310;
+  padding: 24px;
+}
+.promo-overlay.show { display: flex; animation: promo-overlay-in 240ms ease forwards; }
+.promo-overlay.closing { animation: promo-overlay-out 200ms ease forwards; }
+
+.promo-modal {
+  width: 100%;
+  max-width: 560px;
+  background: #111;
+  color: #fff;
+  border-radius: 12px;
+  padding: 26px 28px 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  position: relative;
+  text-align: center;
+}
+.promo-overlay.show .promo-modal { animation: promo-modal-in 320ms cubic-bezier(.2,.9,.2,1) both; }
+.promo-overlay.closing .promo-modal { animation: promo-modal-out 220ms cubic-bezier(.4,0,.2,1) both; }
+.promo-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: transparent;
+  border: none;
+  color: #d1d1d1;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.promo-modal-icon { width: 72px; height: auto; margin: 6px auto 12px; }
+.promo-modal h3 { margin-top: 6px; font-size: 1.25rem; letter-spacing: 0.06em; }
+.promo-modal h3 strong { display:block; font-size:1.6rem; margin-top:6px; }
+.promo-modal p { color: rgba(255,255,255,0.8); margin: 12px 0 18px; font-size: 0.95rem; }
+
+#promoForm { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+#promoEmail { padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: #fff; outline: none; }
+#promoEmail::placeholder { color: rgba(255,255,255,0.5); }
+.promo-cta { background: #eee; color: #111; border: none; padding: 12px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.promo-cta:hover { opacity: 0.95; }
+.promo-dismiss { display: inline-block; margin-top: 12px; color: rgba(255,255,255,0.7); text-decoration: underline; font-size: 0.9rem; }
+
+@media (max-width: 480px) {
+  .promo-fab { left: 12px; bottom: 12px; width:58px; height:58px; }
+  .promo-badge { font-size:0.7rem; padding:5px 7px; }
+  .promo-modal { padding: 18px; }
+  .promo-modal-icon { width: 60px; }
+}
+
+/* Animations */
+@keyframes promo-overlay-in {
+  from { background: rgba(0,0,0,0); }
+  to { background: rgba(0,0,0,0.6); }
+}
+@keyframes promo-overlay-out {
+  from { background: rgba(0,0,0,0.6); }
+  to { background: rgba(0,0,0,0); }
+}
+@keyframes promo-modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes promo-modal-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+

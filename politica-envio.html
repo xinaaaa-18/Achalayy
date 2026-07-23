@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de envío | Achalay</title>
+<style>
+    @font-face {
+      font-family: 'Realistic Nature';
+      src: url('fonts/Realistic-Nature.woff2') format('woff2'),
+        url('fonts/Realistic-Nature.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #44547b; color: #ffffff; }
+    a { color: #e2e8f0; text-decoration: none; }
+    a:hover { color: #f8fafc; }
+    .header { position: sticky; top: 0; width: 100%; background: #000000; color: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 16px 5%; z-index: 1000; gap: 12px; }
+    .menu-toggle { display:none; flex-direction:column; justify-content:center; gap:4px; width:44px; height:44px; border:1px solid rgba(255,255,255,0.18); border-radius:50%; background:rgba(255,255,255,0.08); cursor:pointer; padding:0; }
+    .menu-toggle span { display:block; width:18px; height:2px; background:white; margin:0 auto; }
+    .brand { font-family: 'Realistic Nature', Georgia, serif; font-size: clamp(1.4rem, 3.5vw, 2.2rem); letter-spacing: 0.2em; color: #ffffff; margin: 0; line-height: 1.1; }
+    .back-arrow { color: white; text-decoration: none; font-size: 1.25rem; margin-right: 12px; display: inline-flex; align-items: center; }
+    .nav-links { display: flex; gap: 16px; }
+    .nav-links a { font-size: 0.9rem; text-transform: uppercase; }
+    .page-content { padding: 80px 5% 100px; max-width: 980px; margin: 0 auto; }
+    @media (max-width: 768px) {
+      .header { padding: 14px 4%; flex-wrap: wrap; }
+      .menu-toggle { display:flex; }
+      .nav-links { display:none; width:100%; flex-direction:column; align-items:flex-start; gap:10px; padding-top:8px; }
+      .nav-links.open { display:flex; }
+      .page-content { padding: 32px 4% 80px; }
+    }
+    .page-content h1 { font-size: 2.4rem; margin-bottom: 12px; letter-spacing: 0.1em; }
+    .page-content p, .page-content li { line-height: 1.8; margin-bottom: 18px; }
+    .page-content strong { color: #f8fafc; }
+    .page-content ul { list-style: disc inside; margin-left: 0; }
+    .page-content li { margin-bottom: 10px; }
+    .footer { margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(226,232,240,0.15); color: #94a3b8; }
+    .footer a { color: #94a3b8; }
+    .footer a:hover { color: #f8fafc; }
+</style>
+</head>
+<body>
+<header class="header">
+  <a href="pagina web.html" class="back-arrow" aria-label="Volver al inicio">←</a>
+  <a class="brand" href="pagina web.html">ACHALAY</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+        <a href="pagina web.html">Inicio</a>
+        <a href="mision-vision.html">Misión y Visión</a>
+        <a href="pagina web.html#contacto">Contacto</a>
+    </nav>
+</header>
+<main class="page-content">
+    <h1>Política de envío</h1>
+    <p> </p>
+    <p>Realizamos envíos a todo Chile a través de agencias externas: Los envíos se realizan vía Blue Express, Starken o similares. Una vez que la agencia procese tu paquete, recibirás un correo electrónico con tu <strong>número de seguimiento</strong> y la información para el rastreo.</p>
+    <p> </p>
+    <h2>RETIRO EN TIENDA</h2>
+    <p> </p>
+    <p>Si seleccionaste la opción de retiro en tienda (<strong>Avenida Presidente Eduardo Frei 750 Rancagua, 2820785 Rancagua, O'Higgins, Portal Jumbo Rancagua en el segundo piso</strong>):</p>
+    <ul>
+        <li><strong>Debes esperar el correo de confirmación</strong> que indica que tu compra está "Lista para ser retirada". No acudas a la tienda sin este correo.</li>
+    </ul>
+    <p> </p>
+    <h2>CONDICIONES Y RESPONSABILIDAD</h2>
+   <p> </p>
+    <ul>
+        <li><strong>Dirección de Entrega:</strong> Es responsabilidad del cliente ingresar correctamente los datos de envío. ACHALAY no se hace responsable por imposibilidad de entrega debido a datos incorrectos o incompletos.</li>
+        <li><strong>Retrasos Externos:</strong> No somos responsables por retrasos ocasionados por las empresas de transporte, eventos climáticos, huelgas o situaciones de fuerza mayor ajenas a nuestra gestión. Una vez entregado el producto a la agencia, el título y riesgo de pérdida pasan al cliente.</li>
+    </ul>
+   <p> </p>
+    <h2>CONTACTO</h2>
+    <p> </p>
+    <p>Si tienes dudas sobre el estado de tu envío y han pasado los plazos antes mencionados, escríbenos a: <a href="mailto:achalay.merchandising@gmail.com">achalay.merchandising@gmail.com</a></p>
+    <div class="footer">
+        <p><a href="pagina web.html">← Volver a Achalay</a></p>
+    </div>
+</main>
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.header')) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+</body>
+</html>
